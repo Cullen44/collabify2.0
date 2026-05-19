@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   COLLABIFY DESIGN SYSTEM — CSS CUSTOM PROPERTIES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* ── Semantic colour tokens (HSL – no colour function wrapper) ── */
+    --background:          0 0% 100%;
+    --foreground:          222 47% 11%;
+
+    --card:                0 0% 100%;
+    --card-foreground:     222 47% 11%;
+
+    --popover:             0 0% 100%;
+    --popover-foreground:  222 47% 11%;
+
+    --primary:             226 100% 62%;      /* brand-500 #3b5fff */
+    --primary-foreground:  0 0% 100%;
+
+    --secondary:           270 95% 64%;       /* accent-500 #a855f7 */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted:               220 14% 96%;
+    --muted-foreground:    220 9% 46%;
+
+    --destructive:         347 77% 60%;       /* highlight-500 #f43f5e */
+    --destructive-foreground: 0 0% 100%;
+
+    --border:              220 13% 91%;
+    --input:               220 13% 91%;
+    --ring:                226 100% 62%;
+
+    /* ── Brand primitives ──────────────────────────────────────────── */
+    --brand-50:   #f0f4ff;
+    --brand-100:  #e0e9ff;
+    --brand-200:  #c2d4ff;
+    --brand-300:  #93b4ff;
+    --brand-400:  #608aff;
+    --brand-500:  #3b5fff;
+    --brand-600:  #2341f5;
+    --brand-700:  #1a30e1;
+    --brand-800:  #1b29b5;
+    --brand-900:  #1c278e;
+    --brand-950:  #111755;
+
+    /* ── Accent – electric violet ──────────────────────────────────── */
+    --accent-50:  #faf5ff;
+    --accent-100: #f3e8ff;
+    --accent-200: #e9d5ff;
+    --accent-300: #d8b4fe;
+    --accent-400: #c084fc;
+    --accent-500: #a855f7;
+    --accent-600: #9333ea;
+    --accent-700: #7e22ce;
+    --accent-800: #6b21a8;
+    --accent-900: #581c87;
+    --accent-950: #3b0764;
+
+    /* ── Highlight – neon coral ────────────────────────────────────── */
+    --highlight-50:  #fff1f2;
+    --highlight-100: #ffe4e6;
+    --highlight-200: #fecdd3;
+    --highlight-300: #fda4af;
+    --highlight-400: #fb7185;
+    --highlight-500: #f43f5e;
+    --highlight-600: #e11d48;
+    --highlight-700: #be123c;
+    --highlight-800: #9f1239;
+    --highlight-900: #881337;
+    --highlight-950: #4c0519;
+
+    /* ── Success ───────────────────────────────────────────────────── */
+    --success-50:  #ecfdf5;
+    --success-100: #d1fae5;
+    --success-200: #a7f3d0;
+    --success-300: #6ee7b7;
+    --success-400: #34d399;
+    --success-500: #10b981;
+    --success-600: #059669;
+
+    /* ── Warning ───────────────────────────────────────────────────── */
+    --warning-50:  #fffbeb;
+    --warning-100: #fef3c7;
+    --warning-200: #fde68a;
+    --warning-300: #fcd34d;
+    --warning-400: #fbbf24;
+    --warning-500: #f59e0b;
+    --warning-600: #d97706;
+
+    /* ── Feature-pillar tints ──────────────────────────────────────── */
+    --flash-bg:        #fff7ed;
+    --flash-text:      #c2410c;
+    --flash-border:    #fed7aa;
+
+    --campaign-bg:     #eff6ff;
+    --campaign-text:   #1d4ed8;
+    --campaign-border: #bfdbfe;
+
+    --ugc-bg:          #f5f3ff;
+    --ugc-text:        #6d28d9;
+    --ugc-border:      #ddd6fe;
+
+    --emerging-bg:     #ecfdf5;
+    --emerging-text:   #065f46;
+    --emerging-border: #a7f3d0;
+
+    --match-bg:        #fdf4ff;
+    --match-text:      #86198f;
+    --match-border:    #f0abfc;
+
+    /* ── Spacing scale ─────────────────────────────────────────────── */
+    --space-1:   0.25rem;
+    --space-2:   0.5rem;
+    --space-3:   0.75rem;
+    --space-4:   1rem;
+    --space-5:   1.25rem;
+    --space-6:   1.5rem;
+    --space-8:   2rem;
+    --space-10:  2.5rem;
+    --space-12:  3rem;
+    --space-16:  4rem;
+    --space-20:  5rem;
+    --space-24:  6rem;
+
+    /* ── Typography ────────────────────────────────────────────────── */
+    --font-sans:    "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+    --font-display: "Cal Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --text-xs:   0.75rem;   /* 12px */
+    --text-sm:   0.875rem;  /* 14px */
+    --text-base: 1rem;      /* 16px */
+    --text-lg:   1.125rem;  /* 18px */
+    --text-xl:   1.25rem;   /* 20px */
+    --text-2xl:  1.5rem;    /* 24px */
+    --text-3xl:  1.875rem;  /* 30px */
+    --text-4xl:  2.25rem;   /* 36px */
+    --text-5xl:  3rem;      /* 48px */
+
+    --leading-tight:  1.25;
+    --leading-snug:   1.375;
+    --leading-normal: 1.5;
+    --leading-relaxed:1.625;
+
+    --tracking-tight:  -0.025em;
+    --tracking-normal: 0em;
+    --tracking-wide:   0.025em;
+
+    /* ── Border radius ─────────────────────────────────────────────── */
+    --radius: 0.625rem;     /* 10px — base radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+    --radius-full: 9999px;
+
+    /* ── Shadows ───────────────────────────────────────────────────── */
+    --shadow-xs:   0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-sm:   0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md:   0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg:   0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl:   0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-brand-sm: 0 1px 3px 0 hsl(226 100% 62% / 0.12), 0 1px 2px -1px hsl(226 100% 62% / 0.08);
+    --shadow-brand-md: 0 4px 12px 0 hsl(226 100% 62% / 0.18), 0 2px 4px -2px hsl(226 100% 62% / 0.12);
+    --shadow-brand-lg: 0 10px 30px -3px hsl(226 100% 62% / 0.22), 0 4px 8px -4px hsl(226 100% 62% / 0.14);
+
+    /* ── Transitions ───────────────────────────────────────────────── */
+    --ease-default:   cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-in:        cubic-bezier(0.4, 0, 1, 1);
+    --ease-out:       cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out:    cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --duration-75:   75ms;
+    --duration-100:  100ms;
+    --duration-150:  150ms;
+    --duration-200:  200ms;
+    --duration-300:  300ms;
+    --duration-500:  500ms;
+
+    /* ── Z-index ───────────────────────────────────────────────────── */
+    --z-dropdown:   1000;
+    --z-sticky:     1020;
+    --z-fixed:      1030;
+    --z-modal-backdrop: 1040;
+    --z-modal:      1050;
+    --z-popover:    1060;
+    --z-tooltip:    1070;
+    --z-toast:      1080;
+  }
+
+  /* ── Dark mode overrides ─────────────────────────────────────────── */
+  .dark {
+    --background:         222 47% 5%;
+    --foreground:         210 40% 98%;
+
+    --card:               222 47% 8%;
+    --card-foreground:    210 40% 98%;
+
+    --popover:            222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary:            226 100% 66%;
+    --primary-foreground: 222 47% 5%;
+
+    --secondary:          270 80% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted:              217 33% 17%;
+    --muted-foreground:   215 20% 65%;
+
+    --destructive:        347 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:             217 33% 17%;
+    --input:              217 33% 17%;
+    --ring:               226 100% 66%;
+
+    /* ── Dark feature-pillar tints ───────────────────────────────── */
+    --flash-bg:        #431407;
+    --flash-text:      #fdba74;
+    --flash-border:    #7c2d12;
+
+    --campaign-bg:     #1e3a5f;
+    --campaign-text:   #93c5fd;
+    --campaign-border: #1e40af;
+
+    --ugc-bg:          #2e1065;
+    --ugc-text:        #c4b5fd;
+    --ugc-border:      #4c1d95;
+
+    --emerging-bg:     #022c22;
+    --emerging-text:   #6ee7b7;
+    --emerging-border: #065f46;
+
+    --match-bg:        #2e1065;
+    --match-text:      #f0abfc;
+    --match-border:    #701a75;
+  }
+
+  /* ── Base resets ─────────────────────────────────────────────────── */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   UTILITY COMPONENT CLASSES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+  /* ── Container ───────────────────────────────────────────────────── */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Gradient meshes ─────────────────────────────────────────────── */
+  .gradient-brand {
+    background: linear-gradient(135deg, var(--brand-500) 0%, var(--accent-500) 100%);
+  }
+
+  .gradient-brand-subtle {
+    background: linear-gradient(135deg, var(--brand-50) 0%, var(--accent-50) 100%);
+  }
+
+  .gradient-highlight {
+    background: linear-gradient(135deg, var(--highlight-500) 0%, var(--accent-500) 100%);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--brand-500) 0%, var(--accent-500) 100%);
+  }
+
+  /* ── Skeleton shimmer ────────────────────────────────────────────── */
+  .skeleton {
+    @apply animate-shimmer rounded-md;
+    background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--border)) 50%, hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+  }
+
+  /* ── Focus ring ──────────────────────────────────────────────────── */
+  .focus-ring {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* ── Pillar card badges ──────────────────────────────────────────── */
+  .badge-flash    { background-color: var(--flash-bg);    color: var(--flash-text);    border: 1px solid var(--flash-border); }
+  .badge-campaign { background-color: var(--campaign-bg); color: var(--campaign-text); border: 1px solid var(--campaign-border); }
+  .badge-ugc      { background-color: var(--ugc-bg);      color: var(--ugc-text);      border: 1px solid var(--ugc-border); }
+  .badge-emerging { background-color: var(--emerging-bg); color: var(--emerging-text); border: 1px solid var(--emerging-border); }
+  .badge-match    { background-color: var(--match-bg);    color: var(--match-text);    border: 1px solid var(--match-border); }
+}

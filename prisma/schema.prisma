@@ -1,0 +1,267 @@
+// Collabify — Prisma schema
+// Run: npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum Role {
+  CREATOR
+  BRAND
+  ADMIN
+}
+
+enum PostingType {
+  FLASH
+  CAMPAIGN
+  UGC_BRIEF
+  UGC_SLOT
+}
+
+enum Channel {
+  INFLUENCER
+  BILLBOARD
+  PODCAST
+  NEWSLETTER
+}
+
+enum PostStatus {
+  ACTIVE
+  EXPIRED
+  FILLED
+  DRAFT
+}
+
+enum CreatorTier {
+  NANO
+  MICRO
+  RISING
+  ESTABLISHED
+}
+
+enum ConnStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+enum PayType {
+  FLASH_FEE
+  CAMPAIGN_FEE
+  UGC_FEE
+}
+
+// ─── Models ───────────────────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  avatarUrl String?
+  role      Role     @default(CREATOR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  creatorProfile      CreatorProfile?
+  brandProfile        BrandProfile?
+  postings            Posting[]
+  sentConnections     Connection[]   @relation("Sender")
+  receivedConnections Connection[]   @relation("Receiver")
+  savedItems          SavedItem[]
+  payments            Payment[]
+  notifications       Notification[]
+
+  @@map("users")
+}
+
+model CreatorProfile {
+  id                 String      @id @default(cuid())
+  userId             String      @unique
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName        String?
+  bio                String?
+  handle             String?     @unique
+  niche              String[]
+  tier               CreatorTier @default(NANO)
+  channels           String[]
+  followerCount      Int         @default(0)
+  engagementRate     Float       @default(0)
+  audienceGeo        String[]
+  audienceAgeMin     Int?
+  audienceAgeMax     Int?
+  audienceGender     Json?
+  avgViews           Int         @default(0)
+  rateCardCents      Int         @default(0)
+  firstDealRateCents Int         @default(0)
+  pillarUrl          String?
+  exclusions         String[]
+  isEmerging         Boolean     @default(false)
+  onboardingComplete Boolean     @default(false)
+  portfolioUrls      String[]
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  savedBy     SavedItem[]
+  matchScores MatchScore[]
+
+  @@index([tier])
+  @@index([followerCount])
+  @@index([engagementRate])
+  @@map("creator_profiles")
+}
+
+model BrandProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName       String
+  website           String?
+  industry          String
+  description       String?
+  targetAudience    String[]
+  targetAgeMin      Int?
+  targetAgeMax      Int?
+  targetGender      String?
+  preferredChannels String[]
+  budgetMinCents    Int      @default(0)
+  budgetMaxCents    Int      @default(0)
+  minEngagementRate Float    @default(0)
+  exclusions        String[]
+  logoUrl           String?
+  onboardingComplete Boolean @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  matchScores MatchScore[]
+
+  @@index([industry])
+  @@map("brand_profiles")
+}
+
+model Posting {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String
+  description   String
+  type          PostingType
+  channel       Channel
+  status        PostStatus  @default(DRAFT)
+  budgetCents   Int         @default(0)
+  requirements  String[]
+  targetNiches  String[]
+  deliverables  String[]
+  deadline      DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  connections Connection[]
+  savedBy     SavedItem[]
+  payments    Payment[]
+
+  @@index([userId])
+  @@index([type])
+  @@index([channel])
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+  @@map("postings")
+}
+
+model Connection {
+  id         String     @id @default(cuid())
+  senderId   String
+  sender     User       @relation("Sender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiverId String
+  receiver   User       @relation("Receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  postingId  String?
+  posting    Posting?   @relation(fields: [postingId], references: [id], onDelete: SetNull)
+  status     ConnStatus @default(PENDING)
+  message    String?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  payments Payment[]
+
+  @@unique([senderId, receiverId, postingId])
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([status])
+  @@map("connections")
+}
+
+model SavedItem {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postingId       String?
+  posting         Posting?        @relation(fields: [postingId], references: [id], onDelete: Cascade)
+  creatorProfileId String?
+  creatorProfile  CreatorProfile? @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+  createdAt       DateTime        @default(now())
+
+  @@unique([userId, postingId])
+  @@unique([userId, creatorProfileId])
+  @@index([userId])
+  @@map("saved_items")
+}
+
+model Payment {
+  id                    String     @id @default(cuid())
+  userId                String
+  user                  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postingId             String?
+  posting               Posting?   @relation(fields: [postingId], references: [id], onDelete: SetNull)
+  connectionId          String?
+  connection            Connection? @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+  type                  PayType
+  amountCents           Int
+  status                String     @default("pending")
+  stripePaymentIntentId String?    @unique
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+
+  @@index([userId])
+  @@index([postingId])
+  @@index([status])
+  @@map("payments")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([read])
+  @@index([createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+model MatchScore {
+  id               String         @id @default(cuid())
+  creatorProfileId String
+  creatorProfile   CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+  brandProfileId   String
+  brandProfile     BrandProfile   @relation(fields: [brandProfileId], references: [id], onDelete: Cascade)
+  score            Float
+  factors          String[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@unique([creatorProfileId, brandProfileId])
+  @@index([score])
+  @@map("match_scores")
+}
